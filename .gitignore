@@ -1,0 +1,21 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Flask / app data
+instance/
+*.db
+*.sqlite3
+
+# Environment files
+.env
+
+# IDE / OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %} Tasks {% endblock %}
+
+{% block content %}
+    <div class="task-box">
+        <h2>Your Tasks</h2>  
+        <form method="POST" action="{{ url_for('tasks.add_task') }}" class="task-form">
+            <input type="text" name="title" placeholder="New Task" required>
+            <button type="submit" class="btn">Add Task</button>
+        </form> 
+
+        {% if tasks %}
+        <table class="task-table">
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.title }}</td>
+                        <td>
+                            <span class="badge {{ task.status|lower|replace(' ', '-') }}">{{ task.status }}</span>
+                        </td>
+                        <td>
+                            <form action="{{ url_for('tasks.update_status', task_id=task.id) }}" method="POST">
+                                <select name="status" onchange="this.form.submit()">
+                                    <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td>
+                            <form action="{{ url_for('tasks.delete_task', task_id=task.id) }}" method="POST">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No tasks yet. Add your first task above!</p>
+        {% endif %}
+    </div>
+{% endblock %}
